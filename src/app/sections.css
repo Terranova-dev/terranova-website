@@ -752,9 +752,8 @@ h4 {
 .solutions--carousel {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 71%, rgba(255, 255, 255, 0.92), transparent 48%),
-    linear-gradient(180deg, #f6f1e8 0%, #eee7da 100%);
+  padding: clamp(1.75rem, 3vw, 3rem) 0 1.5rem;
+  background: linear-gradient(180deg, #f6f1e8 0%, #eee7da 100%);
 }
 
 .solutions__intro {
@@ -762,12 +761,12 @@ h4 {
   align-items: flex-end;
   justify-content: space-between;
   gap: 2.5rem;
-  margin-bottom: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 .solutions__heading .section-head__title {
   max-width: 13ch;
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
   line-height: 0.98;
 }
 
@@ -813,6 +812,166 @@ h4 {
   isolation: isolate;
   padding: 0 0 0.2rem;
   outline: none;
+}
+
+.focus-pull {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  outline: none;
+}
+
+.focus-pull__track {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.8rem, 1.8vw, 1.5rem);
+  height: clamp(17.5rem, calc(28.75vw + 1.5rem), 27rem);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-inline: calc(50% - var(--focus-card-width) / 2);
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+.focus-pull__track::-webkit-scrollbar {
+  display: none;
+}
+
+.focus-pull__track[data-dragging="true"] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.focus-pull__card {
+  position: relative;
+  flex: 0 0 var(--focus-card-width);
+  aspect-ratio: var(--focus-card-aspect);
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #786950;
+  box-shadow: 0 15px 34px rgba(61, 47, 29, 0.12);
+  cursor: inherit;
+  scroll-snap-align: center;
+  transform-origin: center;
+  transition: transform 180ms linear, opacity 180ms linear, filter 180ms linear;
+  will-change: transform, filter, opacity;
+}
+
+.focus-pull__card[aria-current="true"] {
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.72),
+    0 0 0 7px rgba(160, 125, 62, 0.42),
+    0 20px 48px rgba(61, 47, 29, 0.16);
+}
+
+.focus-pull__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.focus-pull__count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: var(--gold-deep);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+
+.focus-pull__count i {
+  width: 1.8rem;
+  height: 1px;
+  background: var(--gold-soft);
+}
+
+.focus-pull__footer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 1.5rem;
+  min-height: 5.75rem;
+  margin-top: 0.35rem;
+  padding: 1rem 3.25% 0.35rem;
+  background: #f2ece1;
+  border-bottom: 1px solid rgba(173, 139, 81, 0.22);
+}
+
+.focus-pull__caption {
+  min-width: 0;
+  text-align: left;
+  color: var(--ink);
+}
+
+.focus-pull__caption h3 {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1;
+}
+
+.focus-pull__caption p {
+  width: 100%;
+  margin-top: 0.55rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.focus-pull__controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.focus-pull__controls button {
+  display: grid;
+  width: 2.55rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  border-radius: 50%;
+  background: rgba(250, 247, 239, 0.5);
+  color: var(--clay-deep);
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: transform 300ms var(--ease), background 220ms ease;
+}
+
+.focus-pull__controls > button:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 253, 247, 0.92);
+}
+
+.focus-pull__progress {
+  height: 2px;
+  margin: 0 3.25%;
+  overflow: hidden;
+  background: rgba(173, 139, 81, 0.18);
+}
+
+.focus-pull__progress span {
+  display: block;
+  height: 100%;
+  background: var(--gold-deep);
+  transition: width 450ms var(--ease);
 }
 
 .solutions__svg-defs {
@@ -2746,6 +2905,49 @@ h4 {
 
   .solutions__aside p {
     font-size: 1.05rem;
+  }
+
+  .focus-pull__track {
+    width: calc(100% + var(--gutter) + var(--gutter));
+    height: clamp(12rem, calc(53.75vw + 1.5rem), 21rem);
+    margin-inline: calc(0rem - var(--gutter));
+  }
+
+  .focus-pull__card {
+    flex-basis: min(86vw, 31rem);
+  }
+
+  .focus-pull__curve {
+    width: 120%;
+    height: 19rem;
+  }
+
+  .focus-pull__footer {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.65rem;
+    min-height: 6.5rem;
+    padding-inline: 0;
+  }
+
+  .focus-pull__caption h3 {
+    font-size: clamp(1.15rem, 5vw, 1.45rem);
+  }
+
+  .focus-pull__caption p {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+  }
+
+  .focus-pull__count {
+    font-size: 0.62rem;
+  }
+
+  .focus-pull__controls {
+    gap: 0.35rem;
+  }
+
+  .focus-pull__controls button {
+    width: 2.25rem;
   }
 
   .solutions__stage {
