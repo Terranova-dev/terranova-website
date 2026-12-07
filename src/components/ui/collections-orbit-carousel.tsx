@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const collections = [
   {
@@ -103,8 +103,48 @@ export default function CollectionsCarousel() {
   const [direction, setDirection] = useState<Direction>(1);
   const [transitionId, setTransitionId] = useState(0);
   const [tab, setTab] = useState<DetailsTab>("overview");
+  const [autoplayPaused, setAutoplayPaused] = useState(false);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const collection = collections[index];
+
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+
+    const syncAutoplay = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      timer = undefined;
+
+      if (
+        !mobile.matches ||
+        reducedMotion.matches ||
+        autoplayPaused ||
+        document.visibilityState !== "visible"
+      ) {
+        return;
+      }
+
+      timer = window.setInterval(() => {
+        setDirection(1);
+        setTransitionId((current) => current + 1);
+        setIndex((current) => (current + 1) % collections.length);
+        setTab("overview");
+      }, 5000);
+    };
+
+    mobile.addEventListener("change", syncAutoplay);
+    reducedMotion.addEventListener("change", syncAutoplay);
+    document.addEventListener("visibilitychange", syncAutoplay);
+    syncAutoplay();
+
+    return () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      mobile.removeEventListener("change", syncAutoplay);
+      reducedMotion.removeEventListener("change", syncAutoplay);
+      document.removeEventListener("visibilitychange", syncAutoplay);
+    };
+  }, [index, autoplayPaused]);
 
   const select = (next: number, movement?: Direction) => {
     const nextIndex = (next + collections.length) % collections.length;
@@ -184,6 +224,28 @@ export default function CollectionsCarousel() {
             fill={collection.accent}
           />
         </svg>
+        <div className="collections-carousel__mobile-pager" role="group" aria-label="Choose a collection">
+          {collections.map((item, itemIndex) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={`Show ${item.name}`}
+              aria-current={itemIndex === index ? "true" : undefined}
+              onClick={() => select(itemIndex)}
+            >
+              <span />
+            </button>
+          ))}
+          <button
+            type="button"
+            className="collections-carousel__autoplay"
+            aria-label={autoplayPaused ? "Resume automatic slide show" : "Pause automatic slide show"}
+            aria-pressed={autoplayPaused}
+            onClick={() => setAutoplayPaused((paused) => !paused)}
+          >
+            <span aria-hidden="true">{autoplayPaused ? "▶" : "Ⅱ"}</span>
+          </button>
+        </div>
         <div className="collections-carousel__image-wrap">
           <CollectionImage
             key={`${collection.id}-incoming-${transitionId}`}

@@ -7,10 +7,11 @@ export default function Craft() {
       <div className="container about-teaser__grid">
         <div className="about-teaser__media">
           <Reveal delay={60} className="about-teaser__frame">
-            <div className="swatch swatch--cement sheen about-teaser__img" />
-          </Reveal>
-          <Reveal delay={160} className="about-teaser__frame">
-            <div className="swatch swatch--walnut sheen about-teaser__img" />
+            <div className="about-teaser__composition">
+              <div className="about-teaser__shine" aria-hidden="true" />
+              <div className="swatch swatch--cement about-teaser__surface about-teaser__surface--light" />
+              <div className="swatch swatch--walnut about-teaser__surface about-teaser__surface--dark" />
+            </div>
           </Reveal>
         </div>
 
