@@ -301,32 +301,30 @@ h4 {
   grid-template-areas: "image intro card";
   align-items: center;
   gap: clamp(1.5rem, 3vw, 3.5rem);
+  width: calc(100% + 2 * var(--gutter));
   min-height: 29rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: clamp(1.25rem, 3vw, 2rem) var(--gutter);
   overflow: hidden;
-  border-radius: 1.25rem;
-  background: var(--bg-2);
+  border-radius: 0;
+  background: transparent;
 }
 
 .collections-carousel__ribbon {
   position: absolute;
-  inset: -2% -1% auto;
+  inset: 0;
   z-index: 0;
-  width: 102%;
-  height: 95%;
-  overflow: visible;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  opacity: 0;
-  transform-origin: center;
-  animation: collection-ribbon-forward 1050ms var(--ease-out) both;
+}
+
+section#collections .collections-carousel__ribbon > path {
+  opacity: 0.34;
 }
 
 .collections-carousel__mobile-pager {
   display: none;
-}
-
-.collections-carousel[data-direction="backward"] .collections-carousel__ribbon {
-  animation-name: collection-ribbon-backward;
 }
 
 .collections-carousel__stage > :not(.collections-carousel__ribbon) {
@@ -344,27 +342,16 @@ h4 {
 .collections-carousel__image-orbit {
   position: absolute;
   inset: 0;
+  z-index: 2;
   overflow: hidden;
   border-radius: 1.1rem;
   background: var(--surface);
-  transform-origin: 50% -80%;
+  transform-origin: 69% -217%;
   will-change: transform;
 }
 
-.collections-carousel__image-orbit--incoming {
+.collections-carousel__image-orbit--outgoing {
   z-index: 1;
-}
-
-.collections-carousel__image-orbit--resting {
-  transform: none;
-}
-
-.collections-carousel__image-orbit--incoming.collections-carousel__image-orbit--forward {
-  animation: collection-orbit-in-forward 850ms var(--ease-out) both;
-}
-
-.collections-carousel__image-orbit--incoming.collections-carousel__image-orbit--backward {
-  animation: collection-orbit-in-backward 850ms var(--ease-out) both;
 }
 
 .collections-carousel__image {
@@ -398,7 +385,16 @@ h4 {
   grid-area: intro;
   min-width: 0;
   container-type: inline-size;
-  animation: collection-copy-in 500ms 100ms var(--ease-out) both;
+}
+
+.collections-carousel[data-direction="forward"] .collections-carousel__intro,
+.collections-carousel[data-direction="forward"] .collections-carousel__card {
+  animation: collection-copy-in-forward 1.2s 150ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.collections-carousel[data-direction="backward"] .collections-carousel__intro,
+.collections-carousel[data-direction="backward"] .collections-carousel__card {
+  animation: collection-copy-in-backward 1.2s 150ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 
 .collections-carousel__eyebrow {
@@ -492,7 +488,6 @@ h4 {
   box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent) inset,
     0 1.2rem 3rem -2rem color-mix(in srgb, var(--ink) 28%, transparent);
   backdrop-filter: blur(12px);
-  animation: collection-card-in 650ms var(--ease-out) both;
 }
 
 .collections-carousel__tabs {
@@ -680,13 +675,14 @@ h4 {
     gap: 1.5rem;
   }
 
+  .collections-carousel__card {
+    min-height: 0;
+  }
+
   .collections-carousel__image-wrap {
     height: clamp(16rem, 35vw, 23rem);
   }
 
-  .collections-carousel__card {
-    min-height: 0;
-  }
 }
 
 @media (max-width: 760px) {
@@ -703,9 +699,9 @@ h4 {
   }
 
   .collections-carousel__ribbon {
-    inset: -2% -25% auto;
-    width: 150%;
-    height: 34%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .collections-carousel__mobile-pager {
@@ -765,12 +761,11 @@ h4 {
   }
 
   .collections-carousel__image-orbit {
-    position: relative;
-    inset: auto;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     border-radius: 0.9rem;
-    transform-origin: 50% -90%;
   }
 
   .collections-carousel__image-index {
@@ -820,11 +815,6 @@ h4 {
     margin-top: 0.85rem;
   }
 
-  .collections-carousel__action {
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-  }
-
   .collections-carousel__card {
     min-height: 0;
     padding: 1rem 1.1rem;
@@ -870,6 +860,11 @@ h4 {
     font-size: 0.6rem;
   }
 
+  .collections-carousel__action {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
   .collections-carousel__controls {
     display: none;
   }
@@ -879,67 +874,21 @@ h4 {
   }
 }
 
-@keyframes collection-orbit-in-backward {
-  from {
-    transform: rotate(52deg) scale(0.78);
-  }
-  to {
-    transform: rotate(0deg) scale(1);
-  }
-}
-
-@keyframes collection-orbit-in-forward {
-  from {
-    transform: rotate(-52deg) scale(0.78);
-  }
-  to {
-    transform: rotate(0deg) scale(1);
-  }
-}
-
-@keyframes collection-ribbon-forward {
+@keyframes collection-copy-in-forward {
   from {
     opacity: 0;
-    transform: translateX(12%) rotate(8deg) scale(0.86);
-  }
-  35% {
-    opacity: 0.24;
-  }
-  to {
-    opacity: 0.24;
-    transform: translateX(0) rotate(0) scale(1);
-  }
-}
-
-@keyframes collection-ribbon-backward {
-  from {
-    opacity: 0;
-    transform: translateX(-12%) rotate(-8deg) scale(0.86);
-  }
-  35% {
-    opacity: 0.24;
-  }
-  to {
-    opacity: 0.24;
-    transform: translateX(0) rotate(0) scale(1);
-  }
-}
-
-@keyframes collection-copy-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
+    transform: translateX(18%);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
   }
 }
 
-@keyframes collection-card-in {
+@keyframes collection-copy-in-backward {
   from {
     opacity: 0;
-    transform: translateX(1rem);
+    transform: translateX(-18%);
   }
   to {
     opacity: 1;
@@ -966,7 +915,6 @@ h4 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .collections-carousel__ribbon,
   .collections-carousel__image-orbit,
   .collections-carousel__intro,
   .collections-carousel__card,

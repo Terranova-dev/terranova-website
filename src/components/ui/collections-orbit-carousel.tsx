@@ -2,16 +2,23 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 const collections = [
   {
     id: "microconcrete",
     index: "01",
+    accent: "#b9ad98",
     name: "Microconcrete",
     subtitle: "Floors & walls",
     label: "Seamless, finished by hand",
-    accent: "#b9ad98",
     image: "/assets/microconcrete.jpg",
     description:
       "Applied coat by coat over a prepared surface, microconcrete is finished on site in your chosen colour, texture and sheen. Once sealed, it is water-resistant and hard-wearing across floors, walls, stairs and wet rooms.",
@@ -21,10 +28,10 @@ const collections = [
   {
     id: "rrs-hard",
     index: "02",
+    accent: "#a99b83",
     name: "Rock",
     subtitle: "Waterproof plaster",
     label: "Waterproof & breathable",
-    accent: "#a99b83",
     image: "/assets/rock.jpg",
     description:
       "A dry plaster mixture made from natural materials, designed to form a waterproof membrane while remaining breathable. Its refined mineral finish can be site-finished in your chosen colour and texture.",
@@ -34,10 +41,10 @@ const collections = [
   {
     id: "rrs-hydrobloc",
     index: "03",
+    accent: "#b89a64",
     name: "Hydroblock",
     subtitle: "Breathable plaster",
     label: "European technology",
-    accent: "#b89a64",
     image: "/assets/hydroblock.jpg",
     description:
       "Mixed into conventional cement-and-sand plaster on site, Hydroblock helps create rain-resistant, breathable surfaces. The amount is tailored to the application, from exposed exterior walls to bathrooms and roof decks.",
@@ -47,10 +54,10 @@ const collections = [
   {
     id: "terrazzo",
     index: "04",
+    accent: "#a89065",
     name: "Terrazzo",
     subtitle: "Composed surfaces",
     label: "Italian aggregates",
-    accent: "#a89065",
     image: "/assets/terrazo.jpg",
     description:
       "Italian aggregates are composed with your chosen colour and texture to create a distinctive mineral surface. Aggregate, scale and finish are considered for your project, then finished on site for a seamless result.",
@@ -59,28 +66,123 @@ const collections = [
   },
 ];
 
-type DetailsTab = "overview" | "finishes";
 type Direction = 1 | -1;
+type DetailsTab = "overview" | "finishes";
 type Collection = (typeof collections)[number];
+
+const ARC_REST = [[50, 98], [46, 124], [60, 126], [40, 100]] as const;
+const ARC_SWEEP = [38, 146] as const;
+
+function arcRest(index: number) {
+  return ARC_REST[((index % ARC_REST.length) + ARC_REST.length) % ARC_REST.length];
+}
+
+function arcPath(
+  a0: number,
+  a1: number,
+  cx: number,
+  cy: number,
+  radius: number,
+  width: number,
+  steps = 48,
+) {
+  const outer: string[] = [];
+  const inner: string[] = [];
+
+  for (let step = 0; step <= steps; step += 1) {
+    const t = step / steps;
+    const angle = ((a0 + (a1 - a0) * t) * Math.PI) / 180;
+    const halfWidth = (width / 2) * Math.pow(Math.sin(Math.PI * t), 0.45);
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    outer.push(
+      `${(cx + cos * (radius + halfWidth)).toFixed(1)} ${(cy + sin * (radius + halfWidth)).toFixed(1)}`,
+    );
+    inner.push(
+      `${(cx + cos * (radius - halfWidth)).toFixed(1)} ${(cy + sin * (radius - halfWidth)).toFixed(1)}`,
+    );
+  }
+
+  return `M${outer.join("L")}L${inner.reverse().join("L")}Z`;
+}
 
 function CollectionImage({
   item,
   direction,
   transitioning,
+  exiting = false,
+  onAnimationComplete,
 }: {
   item: Collection;
   direction: Direction;
   transitioning: boolean;
+  exiting?: boolean;
+  onAnimationComplete?: () => void;
 }) {
+  const orbitRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const orbit = orbitRef.current;
+    if (!orbit) return;
+
+    if (!transitioning) {
+      gsap.set(orbit, { autoAlpha: 1, rotation: 0, scale: 1 });
+      return;
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(orbit, {
+        autoAlpha: exiting ? 0 : 1,
+        rotation: 0,
+        scale: 1,
+      });
+      if (!exiting) onAnimationComplete?.();
+      return;
+    }
+
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        if (!exiting) onAnimationComplete?.();
+      },
+    });
+
+    if (exiting) {
+      timeline.to(orbit, {
+        autoAlpha: 0,
+        rotation: 50 * direction,
+        scale: 0.98,
+        duration: 0.62,
+        ease: "power2.in",
+      });
+    } else {
+      timeline.fromTo(
+        orbit,
+        {
+          autoAlpha: 0,
+          rotation: -50 * direction,
+          scale: 0.96,
+        },
+        {
+          autoAlpha: 1,
+          rotation: 0,
+          scale: 1,
+          duration: 1.15,
+          delay: 0.12,
+          ease: "power2.inOut",
+          transformOrigin: "69% -217%",
+        },
+      );
+    }
+
+    return () => {
+      timeline.kill();
+    };
+  }, [direction, exiting, item.id, onAnimationComplete, transitioning]);
+
   return (
     <div
-      className={[
-        "collections-carousel__image-orbit",
-        "collections-carousel__image-orbit--incoming",
-        transitioning
-          ? `collections-carousel__image-orbit--${direction === 1 ? "forward" : "backward"}`
-          : "collections-carousel__image-orbit--resting",
-      ].join(" ")}
+      ref={orbitRef}
+      className={`collections-carousel__image-orbit${exiting ? " collections-carousel__image-orbit--outgoing" : ""}`}
     >
       <Image
         className="collections-carousel__image"
@@ -104,8 +206,88 @@ export default function CollectionsCarousel() {
   const [transitionId, setTransitionId] = useState(0);
   const [tab, setTab] = useState<DetailsTab>("overview");
   const [autoplayPaused, setAutoplayPaused] = useState(false);
+  const [previousIndex, setPreviousIndex] = useState<number | null>(null);
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
+  const ribbonRef = useRef<SVGPathElement>(null);
+  const ribbonAngles = useRef({ a0: 50, a1: 98 });
+  const ribbonIndex = useRef(-1);
+  const ribbonTimeline = useRef<gsap.core.Timeline | null>(null);
   const collection = collections[index];
+  const finishImageTransition = useCallback(() => {
+    setPreviousIndex(null);
+  }, []);
+
+  useLayoutEffect(() => {
+    const path = ribbonRef.current;
+    if (!path) return;
+
+    const rest = arcRest(index);
+    const drawArc = () => {
+      path.setAttribute(
+        "d",
+        arcPath(
+          ribbonAngles.current.a0,
+          ribbonAngles.current.a1,
+          299,
+          -450,
+          650,
+          118,
+        ),
+      );
+    };
+
+    ribbonTimeline.current?.kill();
+    ribbonTimeline.current = null;
+
+    if (
+      ribbonIndex.current === -1 ||
+      ribbonIndex.current === index ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      ribbonAngles.current = { a0: rest[0], a1: rest[1] };
+      drawArc();
+      gsap.set(path, { fill: collection.accent });
+      ribbonIndex.current = index;
+      return;
+    }
+
+    const timeline = gsap.timeline();
+    ribbonTimeline.current = timeline;
+    timeline
+      .to(
+        ribbonAngles.current,
+        {
+          a0: ARC_SWEEP[0],
+          a1: ARC_SWEEP[1],
+          duration: 0.6,
+          ease: "power2.inOut",
+          onUpdate: drawArc,
+        },
+        0,
+      )
+      .to(
+        ribbonAngles.current,
+        {
+          a0: rest[0],
+          a1: rest[1],
+          duration: 0.85,
+          ease: "power3.out",
+          onUpdate: drawArc,
+        },
+        0.6,
+      )
+      .to(
+        path,
+        { fill: collection.accent, duration: 1.1, ease: "power1.inOut" },
+        0.1,
+      );
+    ribbonIndex.current = index;
+
+    return () => {
+      timeline.kill();
+      if (ribbonTimeline.current === timeline) ribbonTimeline.current = null;
+    };
+  }, [collection.accent, index]);
 
   useEffect(() => {
     const mobile = window.matchMedia("(max-width: 760px)");
@@ -127,6 +309,7 @@ export default function CollectionsCarousel() {
 
       timer = window.setInterval(() => {
         setDirection(1);
+        setPreviousIndex(index);
         setTransitionId((current) => current + 1);
         setIndex((current) => (current + 1) % collections.length);
         setTab("overview");
@@ -153,6 +336,7 @@ export default function CollectionsCarousel() {
     const forward = (nextIndex - index + collections.length) % collections.length;
     const backward = collections.length - forward;
     setDirection(movement ?? (forward <= backward ? 1 : -1));
+    setPreviousIndex(index);
     setTransitionId((id) => id + 1);
     setIndex(nextIndex);
     setTab("overview");
@@ -214,14 +398,15 @@ export default function CollectionsCarousel() {
       <div className="collections-carousel__stage" aria-live="polite">
         <svg
           className="collections-carousel__ribbon"
-          viewBox="0 0 1000 500"
+          viewBox="0 0 960 520"
           preserveAspectRatio="none"
           aria-hidden="true"
-          key={`${collection.id}-ribbon-${transitionId}`}
         >
           <path
-            d="M-80 155 C 150 365 400 400 665 235 C 815 142 945 -10 1030 24 C 1015 200 885 305 700 390 C 415 520 100 400 -80 155 Z"
-            fill={collection.accent}
+            ref={ribbonRef}
+            d={arcPath(50, 98, 299, -450, 650, 118)}
+            fill={collections[0].accent}
+            style={{ opacity: 0.34 }}
           />
         </svg>
         <div className="collections-carousel__mobile-pager" role="group" aria-label="Choose a collection">
@@ -247,11 +432,21 @@ export default function CollectionsCarousel() {
           </button>
         </div>
         <div className="collections-carousel__image-wrap">
+          {previousIndex !== null ? (
+            <CollectionImage
+              key={`${collections[previousIndex].id}-outgoing-${transitionId}`}
+              item={collections[previousIndex]}
+              direction={direction}
+              transitioning
+              exiting
+            />
+          ) : null}
           <CollectionImage
             key={`${collection.id}-incoming-${transitionId}`}
             item={collection}
             direction={direction}
             transitioning={transitionId > 0}
+            onAnimationComplete={finishImageTransition}
           />
         </div>
 
@@ -318,14 +513,18 @@ export default function CollectionsCarousel() {
             role="tabpanel"
             aria-labelledby={`collection-${tab}-tab`}
           >
-            <div className="collections-carousel__badge" aria-label={`Collection ${collection.index}`}>
+            <div
+              className="collections-carousel__badge"
+              aria-label={`Collection ${collection.index}`}
+              style={{ background: collection.accent }}
+            >
               {collection.index}
             </div>
             <h4>{collection.name}</h4>
             <p className="collections-carousel__card-label">{collection.label}</p>
             <p className="collections-carousel__card-copy">
               {tab === "overview"
-                ? `Considered materials, composed and finished for your space.`
+                ? "Considered materials, composed and finished for your space."
                 : "Made to suit your space, light and project requirements."}
             </p>
             <ul className="collections-carousel__chips">
