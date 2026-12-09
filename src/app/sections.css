@@ -642,7 +642,6 @@ section#collections .collections-carousel__ribbon > path {
 }
 
 .collections-carousel__thumbnail[aria-pressed="true"] {
-  border-color: var(--line-soft);
   background: var(--paper);
   color: var(--ink);
 }
