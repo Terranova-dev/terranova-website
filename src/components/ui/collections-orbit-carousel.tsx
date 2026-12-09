@@ -329,7 +329,7 @@ export default function CollectionsCarousel() {
     };
   }, [index, autoplayPaused]);
 
-  const select = (next: number, movement?: Direction) => {
+  const select = useCallback((next: number, movement?: Direction) => {
     const nextIndex = (next + collections.length) % collections.length;
     if (nextIndex === index) return;
 
@@ -340,17 +340,34 @@ export default function CollectionsCarousel() {
     setTransitionId((id) => id + 1);
     setIndex(nextIndex);
     setTab("overview");
-  };
+  }, [index]);
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      select(index + 1, 1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      select(index - 1, -1);
-    }
-  };
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        (event.target instanceof HTMLElement &&
+          (event.target.isContentEditable ||
+            event.target.closest("input, textarea, select, [role='textbox']")))
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        select(index + 1, 1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        select(index - 1, -1);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [index, select]);
 
   const handlePointerUp = (event: React.PointerEvent<HTMLElement>) => {
     const start = pointerStart.current;
@@ -373,7 +390,6 @@ export default function CollectionsCarousel() {
       aria-label="Terranova collections"
       aria-roledescription="carousel"
       tabIndex={0}
-      onKeyDown={handleKeyDown}
       onPointerDown={(event) => {
         pointerStart.current = { x: event.clientX, y: event.clientY };
       }}
@@ -398,7 +414,7 @@ export default function CollectionsCarousel() {
       <div className="collections-carousel__stage" aria-live="polite">
         <svg
           className="collections-carousel__ribbon"
-          viewBox="0 0 960 520"
+          viewBox="-280 -100 1240 620"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
