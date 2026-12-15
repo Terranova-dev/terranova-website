@@ -8,25 +8,25 @@ const solutions = [
   {
     name: "Private Residences",
     text: "Floors that anchor a home — quiet, tactile and made to live with for decades.",
-    image: "/assets/private.jpg",
+    image: "/assets/Instagram.jpg",
     badge: "Private Residences"
   },
   {
     name: "Hospitality",
     text: "Hardwearing, photogenic surfaces for hotels, spas and restaurants that never stop moving.",
-    image: "/assets/hospitality.jpg",
+    image: "/assets/hospitability-terranova.jpg",
     badge: "Hotels & Retreats"
   },
   {
     name: "Workplace & Commercial",
     text: "Seamless, durable floors engineered for footfall, acoustics and a considered first impression.",
-    image: "/assets/workplace.jpg",
+    image: "/assets/workplace-terranova.jpg",
     badge: "Workplace"
   },
   {
     name: "Retail & Galleries",
     text: "Distinctive floors that frame the product and define a flagship’s sense of place.",
-    image: "/assets/retail.jpg",
+    image: "/assets/retail-terranova.jpg",
     badge: "Retail & Culture"
   },
 ];
