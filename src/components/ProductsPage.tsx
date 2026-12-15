@@ -20,7 +20,7 @@ const products = [
     ],
     bestFor: ["Floors", "Walls", "Bathrooms", "Commercial"],
     swatch: "swatch--cement",
-    image: "/assets/microconcrete.jpg",
+    image: "/assets/micro.jpg",
     reverse: false,
   },
   {

@@ -19,7 +19,8 @@ const collections = [
     name: "Microconcrete",
     subtitle: "Floors & walls",
     label: "Seamless, finished by hand",
-    image: "/assets/microconcrete.jpg",
+    image: "/assets/micro.jpg",
+    thumbnail: "/assets/micro.jpg",
     description:
       "Applied coat by coat over a prepared surface, microconcrete is finished on site in your chosen colour, texture and sheen. Once sealed, it is water-resistant and hard-wearing across floors, walls, stairs and wet rooms.",
     finishes: ["Natural", "Satin", "Glassy", "Textured", "Custom colour"],
@@ -59,6 +60,7 @@ const collections = [
     subtitle: "Composed surfaces",
     label: "Italian aggregates",
     image: "/assets/terrazo.jpg",
+    thumbnail: "/assets/shade-terrazzo.jpg",
     description:
       "Italian aggregates are composed with your chosen colour and texture to create a distinctive mineral surface. Aggregate, scale and finish are considered for your project, then finished on site for a seamless result.",
     finishes: ["Italian aggregates", "Custom colour", "Custom texture", "Seamless"],
@@ -573,7 +575,13 @@ export default function CollectionsCarousel() {
               className="collections-carousel__thumbnail"
               onClick={() => select(itemIndex)}
             >
-              <Image src={item.image} alt="" width={56} height={56} sizes="56px" />
+              <Image
+                src={item.thumbnail ?? item.image}
+                alt=""
+                width={56}
+                height={56}
+                sizes="56px"
+              />
               <span>{item.name}</span>
             </button>
           ))}
