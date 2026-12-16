@@ -25,7 +25,6 @@ const products = [
   },
   {
     id: "rrs-hard",
-    shadeFamily: "Rock",
     index: "02",
     eyebrow: "Waterproof & breathable plaster",
     title: "Rock",
@@ -38,7 +37,6 @@ const products = [
   },
   {
     id: "rrs-hydrobloc",
-    shadeFamily: "Hydroblock",
     index: "03",
     eyebrow: "Waterproof & breathable plaster",
     title: "Hydroblock",
@@ -367,7 +365,9 @@ export default function ProductsPage() {
               {p.id === "microconcrete" ? <MicroconcreteDetails /> : null}
               {p.id === "rrs-hydrobloc" ? <HydroblockDetails /> : null}
               {p.id === "terrazzo" ? <TerrazzoDetails /> : null}
-              <ProductShadeGallery family={p.shadeFamily} />
+              {p.shadeFamily ? (
+                <ProductShadeGallery family={p.shadeFamily} />
+              ) : null}
             </div>
           ))}
         </div>
