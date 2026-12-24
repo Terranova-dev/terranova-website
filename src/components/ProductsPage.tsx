@@ -24,23 +24,11 @@ const products = [
     reverse: false,
   },
   {
-    id: "rrs-hard",
+    id: "rrs-hydrobloc",
     index: "02",
     eyebrow: "Waterproof & breathable plaster",
-    title: "Rock",
-    text: "A waterproof and breathable plaster for durable, seamless surfaces with a refined mineral finish. Rock can be site-finished in the colour and texture chosen for your space.",
-    finishes: ["Waterproof", "Breathable", "Custom colour & texture"],
-    bestFor: ["Floors", "Walls", "Bathrooms", "Commercial"],
-    swatch: "swatch--stone",
-    image: "/assets/rock.jpg",
-    reverse: true,
-  },
-  {
-    id: "rrs-hydrobloc",
-    index: "03",
-    eyebrow: "Waterproof & breathable plaster",
-    title: "Hydroblock",
-    text: "A waterproof and breathable plaster designed to protect surfaces while allowing the substrate to breathe. Hydroblock provides a durable finish for interior and exterior applications.",
+    title: "Limewash Plaster",
+    text: "A waterproof and breathable plaster designed to protect surfaces while allowing the substrate to breathe. Limewash Plaster provides a durable finish for interior and exterior applications.",
     finishes: ["Waterproof", "Breathable", "Site finished"],
     bestFor: ["Floors", "Walls", "Wet areas", "Commercial"],
     swatch: "swatch--marble",
@@ -50,7 +38,7 @@ const products = [
   {
     id: "terrazzo",
     shadeFamily: "Terrazzo",
-    index: "04",
+    index: "03",
     eyebrow: "Italian aggregate surfaces",
     title: "Terrazzo",
     text: "Terrazzo uses aggregates sourced from Italy to create a surface composed around your space. It is site-finished with a seamless result, with the colour, texture and level of perfection chosen to suit your project.",
@@ -59,6 +47,18 @@ const products = [
     bestFor: ["Floors", "Walls", "Stairs", "Retail"],
     swatch: "swatch--terrazzo",
     image: "/assets/terrazo.jpg",
+    reverse: true,
+  },
+  {
+    id: "rrs-hard",
+    index: "04",
+    eyebrow: "Waterproof & breathable plaster",
+    title: "Rock",
+    text: "A waterproof plaster for retaining walls, footings, wet areas and other water-prone surfaces.",
+    finishes: ["Waterproof", "Breathable"],
+    bestFor: ["Retaining walls", "Footings", "Wet areas", "Water-prone surfaces"],
+    swatch: "swatch--stone",
+    image: "/assets/rock.jpg",
     reverse: true,
   },
 ];
@@ -89,12 +89,11 @@ function RockDetails() {
         <div className="product-detail__panel">
           <h4>Uses</h4>
           <ul className="product-detail__list">
-            <li>Water-insulation of cellars, shafts and underground constructions.</li>
+            <li>Waterproofing retaining walls, footings, cellars and underground constructions.</li>
             <li>Plaster reconstruction and additional water-insulation in older buildings.</li>
-            <li>Protection of moist buildings against water and nitric salts (efflorescence).</li>
-            <li>Insulation of pedestal parts in new buildings against groundwater.</li>
-            <li>Water-insulation of bathrooms and shower baths to prevent leakage between floors.</li>
-            <li>Water-insulation of oversized concrete tanks.</li>
+            <li>Protecting water-prone surfaces and damp buildings from water and salt efflorescence.</li>
+            <li>Waterproofing wet areas, bathrooms and showers to prevent leakage between floors.</li>
+            <li>Waterproofing oversized concrete tanks.</li>
           </ul>
         </div>
         <div className="product-detail__panel">
@@ -183,16 +182,16 @@ function MicroconcreteDetails() {
   );
 }
 
-function HydroblockDetails() {
+function LimewashPlasterDetails() {
   return (
-    <section className="product-detail" aria-labelledby="hydroblock-details-title">
+    <section className="product-detail" aria-labelledby="limewash-plaster-details-title">
       <div className="product-detail__intro">
         <span className="eyebrow eyebrow--mark">Product information</span>
-        <h3 id="hydroblock-details-title" className="product-detail__title">
-          Hydroblock waterproof and breathable plaster
+        <h3 id="limewash-plaster-details-title" className="product-detail__title">
+          Limewash Plaster — waterproof and breathable
         </h3>
         <p>
-          Hydroblock is a natural, non-toxic and non-synthetic powder additive
+          Limewash Plaster is a natural, non-toxic and non-synthetic powder additive
           for mixing with conventional plaster at the construction site.
           European technology using physical principles changes conventional
           plaster into a rain-resistant, breathable plaster.
@@ -215,19 +214,19 @@ function HydroblockDetails() {
         <div className="product-detail__panel">
           <h4>Usage</h4>
           <p className="product-detail__usage-intro">
-            Mix Hydroblock into conventional cement-and-sand plaster at the
+            Mix Limewash Plaster into conventional cement-and-sand plaster at the
             construction site. Choose the amount according to the surface and
             exposure it needs to withstand.
           </p>
           <ul className="product-detail__list">
             <li>
-              <strong>Exterior walls:</strong> use 2 kg of Hydroblock with 250
+              <strong>Exterior walls:</strong> use 2 kg of Limewash Plaster with 250
               kg of plaster and water to create a rain-resistant, breathable
               plaster for exposed walls.
             </li>
             <li>
               <strong>Interior walls, bathrooms, roof decks and floors:</strong>{" "}
-              use 5 kg of Hydroblock with 250 kg of plaster and water for areas
+              use 5 kg of Limewash Plaster with 250 kg of plaster and water for areas
               that need increased protection from dampness and water.
             </li>
           </ul>
@@ -385,7 +384,7 @@ export default function ProductsPage() {
               </div>
               {p.id === "rrs-hard" ? <RockDetails /> : null}
               {p.id === "microconcrete" ? <MicroconcreteDetails /> : null}
-              {p.id === "rrs-hydrobloc" ? <HydroblockDetails /> : null}
+              {p.id === "rrs-hydrobloc" ? <LimewashPlasterDetails /> : null}
               {p.id === "terrazzo" ? <TerrazzoDetails /> : null}
               {p.shadeFamily ? (
                 <ProductShadeGallery family={p.shadeFamily} />

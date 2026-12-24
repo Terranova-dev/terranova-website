@@ -50,7 +50,7 @@ const projects = [
   },
   {
     name: "Meridian HQ",
-    type: "Headquarters · Hydroblock",
+    type: "Headquarters · Limewash Plaster",
     place: "Hyderabad",
     image: "/assets/image.png",
     swatch: "swatch--stone",

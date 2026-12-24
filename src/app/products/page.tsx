@@ -6,7 +6,7 @@ import ProductsPage from "@/components/ProductsPage";
 export const metadata: Metadata = {
   title: "Collections — Terranova",
   description:
-    "Microconcrete, Hard, Hydroblock and Terrazzo surfaces, sourced and finished by hand for floors and walls.",
+    "Microconcrete, Limewash Plaster, Terrazzo and Rock surfaces, sourced and finished by hand for floors and walls.",
 };
 
 export default function Products() {

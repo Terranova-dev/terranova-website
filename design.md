@@ -2,7 +2,7 @@
 
 ## 1. Site purpose and positioning
 
-This site is a premium brand and lead-generation website for Terranova, a flooring and surface studio specialising in microconcrete, rock, hydroblock, and terrazzo finishes. The site is not a lifestyle brand or generic portfolio; it speaks as a specification-led flooring partner for residential, hospitality, commercial, and retail environments.
+This site is a premium brand and lead-generation website for Terranova, a flooring and surface studio specialising in microconcrete, rock, limewash plaster, and terrazzo finishes. The site is not a lifestyle brand or generic portfolio; it speaks as a specification-led flooring partner for residential, hospitality, commercial, and retail environments.
 
 The site language repeatedly frames Terranova as:
 
@@ -95,7 +95,7 @@ Text used in [src/components/Hero.tsx](/workspaces/terranova-website/src/compone
   - “Floors that hold”
   - “a room together.”
 - Supporting paragraph:
-  - “Microconcrete, Hard, Hydroblock and Terrazzo surfaces — sourced and finished by hand for landmark residential, hospitality and commercial spaces.”
+  - “Microconcrete, Limewash Plaster, Terrazzo and Rock surfaces — sourced and finished by hand for landmark residential, hospitality and commercial spaces.”
 
 Primary CTAs:
 
@@ -118,9 +118,9 @@ This is the clearest brand promise on the homepage: one accountable team, custom
 The actual collection cards in [src/components/Collections.tsx](/workspaces/terranova-website/src/components/Collections.tsx) are:
 
 1. Microconcrete — “Seamless floors & walls”
-2. Rock — “Waterproof & breathable plaster”
-3. Hydroblock — “Waterproof & breathable plaster”
-4. Terrazzo — “Surfaces”
+2. Limewash Plaster — “Waterproof & breathable plaster”
+3. Terrazzo — “Surfaces”
+4. Rock — “Waterproof & breathable plaster”
 
 Actual section title:
 
@@ -191,7 +191,7 @@ The About page in [src/components/AboutPage.tsx](/workspaces/terranova-website/s
 - manifesto paragraph: “Terranova began with a simple conviction — that the floor is the most important surface in any room, and deserves to be specified, supplied and laid by a single team that owns the result.”
 - story section: “Fine materials, laid the slow way”
 - values section: “Principles, not products”
-- marquee of product names: Microconcrete, Terrazzo, Rock, Hydroblock
+- marquee of product names: Microconcrete, Limewash Plaster, Terrazzo, Rock
 
 This page is intentionally story-led and does not get overly corporate. It introduces the brand as a practice built around materials and craftsmanship.
 
@@ -207,12 +207,7 @@ Product details include:
   - notes it can be applied over almost any substrate without demolition
   - suitable for floors, walls, bathrooms, and commercial spaces
 
-- Rock
-  - “Waterproof & breathable plaster”
-  - emphasises waterproofing under load and breathable performance
-  - used for cellars, underground structures, bathrooms, and insulation-sensitive areas
-
-- Hydroblock
+- Limewash Plaster
   - “Waterproof & breathable plaster”
   - natural, non-toxic, non-synthetic site-mixed plaster technology
   - suitable for protective waterproofing with breathability
@@ -220,6 +215,12 @@ Product details include:
 - Terrazzo
   - “Italian aggregate surfaces”
   - site-finished with custom texture and seamless results
+
+- Rock
+  - “Waterproof & breathable plaster”
+  - emphasises waterproofing under load and breathable performance
+  - used for retaining walls, footings, wet areas, and other water-prone surfaces
+  - supplied as a waterproof plaster without custom colour or texture options
 
 The product page is not just a gallery; it includes technical explanatory blocks and uses panels to describe uses and advantages.
 

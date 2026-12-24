@@ -89,18 +89,18 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link className="footer__link" href="/products#rrs-hard">
-                Rock
-              </Link>
-            </li>
-            <li>
               <Link className="footer__link" href="/products#rrs-hydrobloc">
-                Hydroblock
+                Limewash Plaster
               </Link>
             </li>
             <li>
               <Link className="footer__link" href="/products#terrazzo">
                 Terrazzo
+              </Link>
+            </li>
+            <li>
+              <Link className="footer__link" href="/products#rrs-hard">
+                Rock
               </Link>
             </li>
           </ul>

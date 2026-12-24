@@ -24,9 +24,9 @@ const typeScale = [
 
 const productCards = [
   { name: "Microconcrete", tag: "Seamless floors & walls", text: "Raw materials sourced from Europe…" },
-  { name: "Rock", tag: "Waterproof & breathable plaster", text: "Durable mineral surfaces with a refined finish…" },
-  { name: "Hydroblock", tag: "Waterproof & breathable plaster", text: "A protective plaster that keeps surfaces waterproof…" },
+  { name: "Limewash Plaster", tag: "Waterproof & breathable plaster", text: "A protective plaster that keeps surfaces waterproof…" },
   { name: "Terrazzo", tag: "Italian aggregate surfaces", text: "Composed around the room, finished on site…" },
+  { name: "Rock", tag: "Waterproof & breathable plaster", text: "For retaining walls, footings, wet areas and water-prone surfaces…" },
 ];
 
 const processSteps = [
@@ -234,9 +234,9 @@ export default function DesignPage() {
                       Select one
                     </option>
                     <option value="Microconcrete">Microconcrete</option>
-                    <option value="Rock">Rock</option>
-                    <option value="Hydroblock">Hydroblock</option>
+                    <option value="Limewash Plaster">Limewash Plaster</option>
                     <option value="Terrazzo">Terrazzo</option>
+                    <option value="Rock">Rock</option>
                   </select>
                 </div>
                 <div className="field">

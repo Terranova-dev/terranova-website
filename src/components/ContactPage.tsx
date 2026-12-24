@@ -5,9 +5,9 @@ import Reveal from "@/components/Reveal";
 
 const collections = [
   "Microconcrete",
-  "Hard",
-  "Hydroblock",
+  "Limewash Plaster",
   "Terrazzo",
+  "Rock",
   "Not sure",
 ];
 

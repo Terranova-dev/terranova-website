@@ -72,7 +72,7 @@ export default function Hero() {
 
         <Reveal immediate delay={320}>
           <p className="hero__sub">
-            Microconcrete, Hard, Hydroblock and Terrazzo surfaces —
+            Microconcrete, Limewash Plaster, Terrazzo and Rock surfaces —
             sourced and finished by hand for landmark residential, hospitality
             and commercial spaces.
           </p>

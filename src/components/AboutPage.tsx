@@ -43,9 +43,9 @@ const values = [
 
 const marqueeItems = [
   "Microconcrete",
+  "Limewash Plaster",
   "Terrazzo",
   "Rock",
-  "Hydroblock",
 ];
 
 export default function AboutPage() {

@@ -27,34 +27,21 @@ const collections = [
     bestFor: ["Floors", "Walls", "Bathrooms", "Commercial"],
   },
   {
-    id: "rrs-hard",
-    index: "02",
-    accent: "#a99b83",
-    name: "Rock",
-    subtitle: "Waterproof plaster",
-    label: "Waterproof & breathable",
-    image: "/assets/rock.jpg",
-    description:
-      "A dry plaster mixture made from natural materials, designed to form a waterproof membrane while remaining breathable. Its refined mineral finish can be site-finished in your chosen colour and texture.",
-    finishes: ["Waterproof", "Breathable", "Custom colour", "Custom texture"],
-    bestFor: ["Cellars", "Bathrooms", "Wet areas", "Above-ground surfaces"],
-  },
-  {
     id: "rrs-hydrobloc",
-    index: "03",
+    index: "02",
     accent: "#b89a64",
-    name: "Hydroblock",
+    name: "Limewash Plaster",
     subtitle: "Breathable plaster",
     label: "European technology",
     image: "/assets/hydroblock.jpg",
     description:
-      "Mixed into conventional cement-and-sand plaster on site, Hydroblock helps create rain-resistant, breathable surfaces. The amount is tailored to the application, from exposed exterior walls to bathrooms and roof decks.",
+      "Mixed into conventional cement-and-sand plaster on site, Limewash Plaster helps create rain-resistant, breathable surfaces. The amount is tailored to the application, from exposed exterior walls to bathrooms and roof decks.",
     finishes: ["Rain-resistant", "Breathable", "Site-mixed", "Low-waste"],
     bestFor: ["Exterior walls", "Bathrooms", "Roof decks", "Damp areas"],
   },
   {
     id: "terrazzo",
-    index: "04",
+    index: "03",
     accent: "#a89065",
     name: "Terrazzo",
     subtitle: "Composed surfaces",
@@ -65,6 +52,19 @@ const collections = [
       "Italian aggregates are composed with your chosen colour and texture to create a distinctive mineral surface. Aggregate, scale and finish are considered for your project, then finished on site for a seamless result.",
     finishes: ["Italian aggregates", "Custom colour", "Custom texture", "Seamless"],
     bestFor: ["Floors", "Walls", "Stairs", "Retail"],
+  },
+  {
+    id: "rrs-hard",
+    index: "04",
+    accent: "#a99b83",
+    name: "Rock",
+    subtitle: "Waterproof plaster",
+    label: "Waterproof & breathable",
+    image: "/assets/rock.jpg",
+    description:
+      "A waterproof plaster for retaining walls, footings, wet areas and other water-prone surfaces.",
+    finishes: ["Waterproof", "Breathable"],
+    bestFor: ["Retaining walls", "Footings", "Wet areas", "Water-prone surfaces"],
   },
 ];
 
