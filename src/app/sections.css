@@ -3511,6 +3511,8 @@ section#collections .collections-carousel__ribbon > path {
 .product-shades__marquee {
   overflow: hidden;
   padding-block: 0.25rem 0.75rem;
+  cursor: grab;
+  touch-action: pan-y;
 }
 
 .product-shades__marquee-track {
@@ -3522,6 +3524,19 @@ section#collections .collections-carousel__ribbon > path {
 
 .product-shades__marquee.is-paused .product-shades__marquee-track {
   animation-play-state: paused;
+}
+
+.product-shades__marquee.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.product-shades__marquee.is-dragging .product-shades__marquee-track {
+  animation: none;
+}
+
+.product-shades__marquee.is-dragging * {
+  cursor: grabbing;
 }
 
 .product-shades__marquee-group {
