@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState } from "react";
-import { shades, type Shade } from "@/data/shades";
+import Link from "next/link";
+import { getProductShades, type Shade } from "@/data/shades";
 import { ShadePreview } from "@/components/ShadePreview";
 import { ShadeCard } from "@/components/ShadeCard";
 
@@ -9,34 +10,10 @@ type ProductShadeGalleryProps = {
   family: Shade["family"];
 };
 
-const excludedMicroconcreteCodes = new Set([
-  "TN-01",
-  "TN-08",
-  "TN-09",
-  "TN-10",
-]);
-
 export default function ProductShadeGallery({
   family,
 }: ProductShadeGalleryProps) {
-  const galleryShades = useMemo(
-    () => {
-      if (family === "Microconcrete") {
-        return shades.filter(
-          (shade) =>
-            shade.family !== "Terrazzo" &&
-            !excludedMicroconcreteCodes.has(shade.code),
-        );
-      }
-
-      if (family === "Terrazzo") {
-        return shades.filter((shade) => shade.family === "Terrazzo");
-      }
-
-      return shades;
-    },
-    [family],
-  );
+  const galleryShades = useMemo(() => getProductShades(family), [family]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
@@ -157,9 +134,17 @@ export default function ProductShadeGallery({
             <span className="eyebrow eyebrow--mark">Shade samples</span>
             <h3 className="product-shades__title">{family}</h3>
           </div>
-          <span className="product-shades__count">
-            {String(galleryShades.length).padStart(2, "0")} shades
-          </span>
+          <div className="product-shades__actions">
+            <span className="product-shades__count">
+              {String(galleryShades.length).padStart(2, "0")} shades
+            </span>
+            <Link
+              className="link-underline product-shades__all-link"
+              href={`/shades?family=${encodeURIComponent(family)}`}
+            >
+              View all shades
+            </Link>
+          </div>
         </div>
         <div
           className={`product-shades__marquee${isPaused || previewIndex !== null ? " is-paused" : ""}${isDragging ? " is-dragging" : ""}`}
