@@ -55,6 +55,8 @@ export default function Solutions() {
             caption: solution.text,
             badge: solution.badge,
             image: solution.image,
+            imageSize:
+              solution.name === "Hospitality" ? "90% auto" : undefined,
           }))}
           cardWidth="min(46vw, 640px)"
           aspect="16 / 10"

@@ -1057,8 +1057,22 @@ section#collections .collections-carousel__ribbon > path {
     0 20px 48px rgba(61, 47, 29, 0.16);
 }
 
+.focus-pull__card[data-image-zoom="true"]::before {
+  position: absolute;
+  z-index: 0;
+  inset: -1rem;
+  background-image: var(--focus-image);
+  background-position: center;
+  background-size: cover;
+  content: "";
+  filter: blur(1rem);
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
 .focus-pull__image {
   position: absolute;
+  z-index: 1;
   inset: 0;
   display: block;
   background-position: center;

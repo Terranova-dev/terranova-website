@@ -4,6 +4,7 @@ import * as React from "react";
 
 export type FocusPullSlide = {
   image: string;
+  imageSize?: string;
   title: string;
   caption?: string;
   badge?: string;
@@ -185,6 +186,10 @@ export default function FocusPullCarousel({
             tabIndex={-1}
             aria-label={`Show ${slide.title}`}
             aria-current={index === active ? "true" : undefined}
+            data-image-zoom={slide.imageSize ? "true" : undefined}
+            style={{
+              "--focus-image": `url("${slide.image}")`,
+            } as React.CSSProperties}
             onClick={() => {
               lastInteraction.current = performance.now();
               scrollToIndex(index);
@@ -192,7 +197,10 @@ export default function FocusPullCarousel({
           >
             <span
               className="focus-pull__image"
-              style={{ backgroundImage: `url("${slide.image}")` }}
+              style={{
+                backgroundImage: `url("${slide.image}")`,
+                backgroundSize: slide.imageSize ?? "cover",
+              }}
               role="img"
               aria-label={slide.alt ?? slide.title}
             />
