@@ -5,6 +5,7 @@ import { ShadeSwatch } from "./ShadeSwatch";
 interface ShadeCardProps {
   shade: Shade;
   index: number;
+  shadeNumber?: number;
   selected: boolean;
   onOpen: (shade: Shade) => void;
   registerRef?: (el: HTMLButtonElement | null) => void;
@@ -14,6 +15,7 @@ interface ShadeCardProps {
 export function ShadeCard({
   shade,
   index,
+  shadeNumber,
   selected,
   onOpen,
   registerRef,
@@ -27,7 +29,7 @@ export function ShadeCard({
       aria-pressed={selected}
       aria-hidden={visualClone || undefined}
       tabIndex={visualClone ? -1 : undefined}
-      aria-label={`${shade.name}, shade ${shade.code} — open enlarged preview`}
+      aria-label={`${shadeNumber ? `Shade ${shadeNumber}: ` : ""}${shade.name}, shade ${shade.code} — open enlarged preview`}
       className="shade-card"
       style={{ "--stagger": `${index * 70}ms` } as CSSProperties}
     >
@@ -35,6 +37,9 @@ export function ShadeCard({
         <ShadeSwatch shade={shade} className="shade-card__swatch" />
         <span className="shade-card__caption">
           <span className="shade-card__title-row">
+            {shadeNumber && (
+              <span className="shade-card__number">{shadeNumber}.</span>
+            )}
             <span className="shade-card__name">{shade.name}</span>
             <span className="shade-card__tick" aria-hidden="true">
               <svg

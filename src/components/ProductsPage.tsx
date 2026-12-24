@@ -112,6 +112,7 @@ function RockDetails() {
           </ul>
         </div>
       </div>
+
     </section>
   );
 }
@@ -154,6 +155,27 @@ function MicroconcreteDetails() {
             <li>Stairs and connected spaces.</li>
             <li>Residential and high-traffic commercial interiors.</li>
             <li>Projects that need one continuous surface.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="product-detail__columns">
+        <div className="product-detail__panel">
+          <h4>Uses</h4>
+          <ul className="product-detail__list">
+            <li>Floors and walls throughout residential and commercial spaces.</li>
+            <li>Bathrooms, wet rooms and other areas exposed to moisture.</li>
+            <li>Stairs and connected rooms that benefit from a continuous surface.</li>
+            <li>Prepared substrates that can be renewed without demolition.</li>
+          </ul>
+        </div>
+        <div className="product-detail__panel">
+          <h4>Advantages</h4>
+          <ul className="product-detail__list">
+            <li>Seamless, monolithic finish that flows between rooms and up stairs.</li>
+            <li>Applied coat by coat on site, with custom colour, texture and sheen.</li>
+            <li>Layering and grooves can be tailored to the design.</li>
+            <li>Water-resistant once sealed and hard-wearing for high-traffic spaces.</li>
           </ul>
         </div>
       </div>

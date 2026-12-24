@@ -3383,6 +3383,13 @@ section#collections .collections-carousel__ribbon > path {
   line-height: 1.25;
 }
 
+.shade-card__number {
+  color: var(--gold-soft);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
 .shade-card__tick {
   position: absolute;
   right: 0;
